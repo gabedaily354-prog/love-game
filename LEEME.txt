@@ -1,0 +1,35 @@
+# Love Game - Instrucciones de Uso
+
+¡Hola! Tu página interactiva está lista.
+
+## Estructura de Archivos
+La página funciona con archivos locales. Aquí tienes los detalles:
+
+*   `index.html`: El archivo principal.
+*   `style.css`: Estilos visuales.
+*   `script.js`: Lógica e interactividad.
+*   `media/`: Carpeta para tus archivos multimedia.
+    *   `media/images/`: Imágenes (Ya he movido las 5 imágenes que subiste aquí).
+    *   `media/videos/`: Videos locales.
+    *   `media/audio/`: Música de fondo y sonido de latido.
+
+## Cómo agregar videos y música
+
+1.  **Videos (Opcional)**:
+    *   Coloca tus videos en la carpeta `media/videos/`.
+    *   Nombres: `month1.mp4`, `month2.mp4`, `month3.mp4`, `month4.mp4`.
+    *   NOTA: El video `month4.mp4` tendrá el volumen reducido al 30% automáticamente.
+
+2.  **Música de Fondo**:
+    *   Archivo: `media/audio/background.mp3`.
+    *   Se reproducirá automáticamente y bajará de volumen al final, pero no se detendrá.
+
+3.  **Sonido de Latido (NUEVO)**:
+    *   Para la experiencia final "Siempre Tú", necesitas un sonido de latido de corazón.
+    *   Archivo: `media/audio/heartbeat.mp3`.
+    *   Busca un sonido suave y constante de un corazón (loop).
+
+4.  **Imágenes**:
+    *   Tus imágenes están en `media/images/` y se usan automáticamente.
+
+¡Disfruta de este regalo eterno!

@@ -1,0 +1,1013 @@
+/* Basic Setup */
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #e0e0e0;
+    --accent-color: #d4af37;
+    /* Gold/Elegant */
+    --highlight-color: #f5f5f5;
+    --secondary-bg: #1a1a1a;
+    --transition-speed: 0.8s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 3rem;
+    letter-spacing: 2px;
+}
+
+p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    color: #ccc;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    padding: 12px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease-in-out, filter 0.8s ease-in-out;
+    /* Added filter transition */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    z-index: 10;
+    position: relative;
+    /* Allow flow */
+}
+
+/* Blur Class for Video Transition */
+.screen.blurred-bg {
+    filter: blur(8px) brightness(0.6);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Audio Control */
+.audio-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.audio-control button {
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* Start Screen */
+#start-screen {
+    /* Removed solid gradient to reveal ambient background */
+    background: transparent;
+}
+
+/* Ambient Background */
+#ambient-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Behind content but in front of body bg if needed, or simply -1 */
+    overflow: hidden;
+    pointer-events: none;
+    background: #050505;
+    /* Deep base */
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    /* Extreme soft blur */
+    opacity: 0.35;
+    /* Subtle visibility */
+    animation: floatOrb 25s infinite ease-in-out alternate;
+    mix-blend-mode: screen;
+    /* Helps colors blend luminously */
+}
+
+/* Soft Pink / Lavender */
+.orb-1 {
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(230, 190, 255, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+    top: -15%;
+    left: -15%;
+    animation-duration: 28s;
+}
+
+/* Muted Blue / Violet */
+.orb-2 {
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(100, 149, 237, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+    bottom: -20%;
+    right: -20%;
+    animation-duration: 35s;
+    animation-direction: alternate-reverse;
+}
+
+/* Hint of Warmth/Pink */
+.orb-3 {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(255, 182, 193, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 40%;
+    left: 30%;
+    animation-duration: 32s;
+    opacity: 0.2;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(5%, 8%) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-5%, 4%) scale(0.95);
+    }
+
+    100% {
+        transform: translate(8%, -5%) scale(1.05);
+    }
+}
+
+/* Timeline Navigation Layout */
+.timeline-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    height: auto;
+    /* Allow natural stacking, no squeeze */
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    /* Force Vertical Stack */
+    gap: 100px;
+    /* Big spacing between months to prevent overlap */
+    align-items: center;
+    /* Center horizontally? Or align stretch? Let's stick to the alternating flow rules below */
+}
+
+/* Individual Milestone */
+.milestone {
+    position: relative;
+    padding-left: 50px;
+    /* Space for line */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.milestone.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Markers */
+.milestone-marker {
+    position: absolute;
+    left: 14px;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    z-index: 1;
+}
+
+/* Content Box */
+.milestone-content {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+/* Image */
+.media-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.milestone-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.media-wrapper:hover .milestone-img {
+    transform: scale(1.05);
+}
+
+.video-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+}
+
+/* Text */
+.milestone h2 {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.milestone p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Timeline Content Display Area */
+.timeline-display {
+    flex-grow: 1;
+    position: relative;
+    height: 100%;
+    /* display: flex; align-items: center; justify-content: center;  <-- Remove this centering to allow custom layout */
+    perspective: 1000px;
+}
+
+/* Desktop Adjustment - Alternating? No, let's keep simple vertical for stability first */
+@media (min-width: 768px) {
+    .timeline-container {
+        /* Keep column, but alignment is handled by children */
+        align-items: stretch;
+    }
+
+    .timeline-container::before {
+        left: 50%;
+        /* Center line */
+        transform: translateX(-50%);
+    }
+
+    .milestone {
+        width: 45%;
+        padding-left: 0;
+        align-self: flex-start;
+        /* Left side */
+        text-align: right;
+        align-items: flex-end;
+        padding-right: 30px;
+    }
+
+    .milestone:nth-child(even) {
+        align-self: flex-end;
+        /* Right side */
+        text-align: left;
+        align-items: flex-start;
+        padding-right: 0;
+        padding-left: 30px;
+    }
+
+    .milestone-marker {
+        left: auto;
+        right: -37px;
+        /* Position relative to box */
+    }
+
+    .milestone:nth-child(even) .milestone-marker {
+        right: auto;
+        left: -37px;
+    }
+}
+
+/* Ensure images have consistent height for organization */
+.media-wrapper {
+    height: 350px;
+    /* Uniform height */
+}
+
+.milestone-img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Hide new nav stuff */
+.timeline-nav,
+.timeline-display,
+.content-block {
+    display: none !important;
+}
+
+/* Continue Button - Cleanly separated below content */
+#next-to-daniella {
+    position: relative;
+    display: block;
+    margin: 80px auto 40px;
+    /* Large gap ensuring separation from Month 4 */
+    left: auto;
+    transform: none;
+    opacity: 1;
+    bottom: auto;
+}
+
+/* MOBILE / TABLET LAYOUT (The fixes!) */
+@media (max-width: 1024px) {
+
+    .content-block h2,
+    .content-block p {
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .content-block .media-wrapper {
+        height: 300px;
+        /* Smaller image on mobile */
+        max-width: 90%;
+    }
+}
+
+/* Daniella Section */
+#daniella-section .content {}
+
+.photo-frame {
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+}
+
+.photo-frame img {
+    max-width: 100%;
+    max-height: 400px;
+    display: block;
+}
+
+/* Surprise Section */
+.icons-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+    transition: opacity 1s ease;
+    /* Allow dimming */
+}
+
+/* Dimmed state for icons */
+.icons-grid.dimmed {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.icon-item {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s, color 0.3s;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.icon-item:hover {
+    transform: scale(1.2);
+    color: var(--accent-color);
+}
+
+.message-display {
+    min-height: 60px;
+    margin-top: 20px;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.5s;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+}
+
+/* Special Button Transition for 'La Promesa' */
+#next-to-final {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+    pointer-events: none;
+    /* Interactable only when revealed */
+    position: relative;
+    z-index: 10;
+}
+
+#next-to-final.reveal {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Infinity Icon Special Style */
+.infinity-trigger {
+    /* Subtle initial distinction */
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    animation: infinityPulse 4s infinite ease-in-out;
+    position: relative;
+    z-index: 5;
+}
+
+.infinity-trigger:hover {
+    /* Enchanted hover */
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.8), 0 0 30px rgba(212, 175, 55, 0.4);
+    transform: scale(1.2);
+    /* Consistent with others */
+}
+
+@keyframes infinityPulse {
+
+    0%,
+    100% {
+        filter: brightness(1);
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+
+    50% {
+        filter: brightness(1.3);
+        text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+        transform: scale(1.05);
+        /* Micro-pulse */
+    }
+}
+
+/* Final Screen */
+.hero-image {
+    margin-bottom: 30px;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    max-height: 50vh;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    /* Start transparent */
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    /* Initially non-interactive */
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    transition: opacity 0.8s ease-in-out, background 0.8s ease-in-out, backdrop-filter 0.8s ease-in-out;
+    /* Smooth transition */
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal.visible {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    pointer-events: all;
+}
+
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.8s ease-in-out 0.3s, transform 0.8s ease-in-out 0.3s;
+    /* Delayed appearance */
+}
+
+.modal.visible .modal-content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.close-modal {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    font-size: 2rem;
+    cursor: pointer;
+    color: white;
+}
+
+video {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------------
+   CONSTELLATION & BREATHING ANIMATIONS
+-------------------------------------------------------------------------------- */
+
+#constellation-section {
+    background: #000;
+    /* Deep black for cinematic feel */
+    position: fixed;
+    /* Override typical screen flow */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    /* Above everything */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease-in-out;
+}
+
+#constellation-section.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Breathing Animation */
+.breathing-container {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    transition: opacity 1s ease;
+}
+
+.breathing-circle {
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: breathe 4s infinite ease-in-out;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    50% {
+        transform: scale(2.5);
+        opacity: 0.8;
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+    }
+}
+
+.breathing-text {
+    margin-top: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    min-height: 2rem;
+    transition: opacity 1s ease;
+}
+
+/* Visibility Utility for inner content */
+.hidden-content {
+    display: none !important;
+}
+
+/* Constellation Animation */
+.constellation-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 2s ease;
+    pointer-events: none;
+    /* Initially */
+    z-index: 50;
+}
+
+.constellation-container.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.constellation-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.constellation-lines line {
+    stroke: rgba(255, 255, 255, 0.2);
+    /* Faint initial line */
+    stroke-width: 1;
+    transition: stroke 0.5s, stroke-width 0.5s;
+    stroke-linecap: round;
+}
+
+/* Stars */
+.star-point {
+    position: absolute;
+    width: 20px;
+    /* Interaction area */
+    height: 20px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.star-core {
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s;
+}
+
+.star-glow {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    filter: blur(5px);
+    animation: starPulse 3s infinite ease-in-out;
+    z-index: 1;
+}
+
+@keyframes starPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.8);
+        opacity: 0.6;
+    }
+}
+
+.star-label {
+    position: absolute;
+    top: -25px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.star-point:hover .star-label {
+    opacity: 1;
+    transform: translateY(-5px);
+}
+
+.star-point:hover .star-core {
+    transform: scale(1.5);
+    background: var(--accent-color);
+}
+
+.star-point:hover .star-glow {
+    background: rgba(212, 175, 55, 0.4);
+    /* Gold glow */
+}
+
+.constellation-message {
+    position: absolute;
+    bottom: 15%;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    min-height: 3rem;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* Eternal Closing */
+.eternal-closing {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease;
+    z-index: 200;
+    width: 100%;
+}
+
+.eternal-closing.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.final-fade-text {
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: white;
+    opacity: 0;
+    /* Start invisible */
+    animation: elegantFadeUp 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Smooth, long animation */
+    animation-delay: 0.5s;
+}
+
+@keyframes elegantFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .timeline-container::before {
+        left: 20px;
+    }
+
+    .milestone {
+        align-items: flex-start;
+        margin-left: 40px;
+    }
+
+    .milestone-marker {
+        position: absolute;
+        left: -26px;
+        top: 0;
+    }
+}
+
+/* --------------------------------------------------------------------------------
+   FINAL INTERACTION: SIEMPRE TÚ
+-------------------------------------------------------------------------------- */
+
+#final-interaction {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 300;
+    /* Highest */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    /* Allows viewing ambient background */
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+#final-interaction.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Minimal Input */
+.input-container {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    transform: translateY(20px);
+}
+
+.input-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#partner-name {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--accent-color);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    text-align: center;
+    padding: 10px 20px;
+    width: 300px;
+    outline: none;
+    transition: border-bottom-color 0.5s ease, letter-spacing 0.3s ease;
+}
+
+#partner-name:focus {
+    border-bottom-color: var(--accent-color);
+    letter-spacing: 2px;
+}
+
+#partner-name::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 1.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+}
+
+/* Infinity Animation Container */
+.infinity-container {
+    width: 100%;
+    max-width: 600px;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.infinity-container.visible {
+    opacity: 1;
+}
+
+.infinity-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    animation: infinityBreathe 4s infinite ease-in-out;
+}
+
+/* Path Animation */
+.infinity-path-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawPath 3s ease-out forwards;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+.infinity-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    fill: var(--highlight-color);
+    letter-spacing: 4px;
+    opacity: 0;
+    animation: fadeInText 2s ease-in-out 2s forwards;
+    /* Delay to wait for path draw */
+}
+
+/* Animations */
+@keyframes drawPath {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeInText {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes infinityBreathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+    }
+
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.6));
+    }
+}
+
+@media (max-width: 600px) {
+    #partner-name {
+        width: 80%;
+        font-size: 1.5rem;
+    }
+
+    .infinity-container {
+        width: 90%;
+    }
+}

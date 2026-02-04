@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Ambient Background -->
+    <div id="ambient-background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Audio Control -->
+    <div class="audio-control">
+        <button id="mute-btn" aria-label="Controlar música">
+            <i class="fas fa-volume-mute"></i>
+        </button>
+        <audio id="bg-music" loop>
+            <source src="media/audio/background.mp3" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+    </div>
+
+    <!-- Start Screen -->
+    <section id="start-screen" class="screen active">
+        <div class="content fade-in">
+            <h1 class="title">Valerie</h1>
+            <p class="intro-text">
+                Esto no es una página.<br>
+                Es lo que somos cuando elegimos quedarnos,<br>
+                aprender y seguir conversando.
+            </p>
+            <button id="start-btn" class="btn-primary">Empezar</button>
+        </div>
+        <div class="background-animation"></div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline-section" class="screen hidden">
+        <div class="timeline-container">
+
+            <!-- Month 1 -->
+            <div class="milestone visible">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                    <div class="media-wrapper">
+                        <img src="media/images/month1.jpg" alt="Mes 1" class="milestone-img"
+                            data-video="media/videos/month1.mp4">
+                        <div class="video-indicator"><i class="fas fa-play"></i></div>
+                    </div>
+                    <h2>Mes 1</h2>
+                    <p>
+                        Empezamos sin saberlo todo,<br>
+                        pero con algo claro:<br>
+                        queríamos escucharnos.<br>
+                        Aprender juntos fue nuestra primera decisión.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="milestone visible">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                    <div class="media-wrapper">
+                        <img src="media/images/month2.jpg" alt="Mes 2" class="milestone-img"
+                            data-video="media/videos/month2.mp4">
+                        <div class="video-indicator"><i class="fas fa-play"></i></div>
+                    </div>
+                    <h2>Mes 2</h2>
+                    <p>
+                        Aprendimos que amar<br>
+                        también es esperar,<br>
+                        respirar hondo<br>
+                        y elegir la calma cuando no es fácil.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="milestone visible">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                    <div class="media-wrapper">
+                        <img src="media/images/month3.jpg" alt="Mes 3" class="milestone-img"
+                            data-video="media/videos/month3.mp4">
+                        <div class="video-indicator"><i class="fas fa-play"></i></div>
+                    </div>
+                    <h2>Mes 3</h2>
+                    <p>
+                        No todo fue simple,<br>
+                        pero nunca dejamos de hablar.<br>
+                        En cada dificultad<br>
+                        aprendimos algo nuevo el uno del otro.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Month 4 -->
+            <div class="milestone visible">
+                <div class="milestone-marker"></div>
+                <div class="milestone-content">
+                    <div class="media-wrapper">
+                        <img src="media/images/month4.jpg" alt="Mes 4" class="milestone-img"
+                            data-video="media/videos/month4.mp4">
+                        <div class="video-indicator"><i class="fas fa-play"></i></div>
+                    </div>
+                    <h2>Mes 4</h2>
+                    <p>
+                        Hoy sé que no se trata de no fallar,<br>
+                        sino de resolverlo todo juntos.<br>
+                        Conversando.<br>
+                        Aprendiendo.<br>
+                        Volviendo a elegirnos.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <button id="next-to-daniella" class="btn-secondary hidden">Continuar</button>
+    </section>
+
+    <!-- Daniella Section -->
+    <section id="daniella-section" class="screen hidden">
+        <div class="content fade-in">
+            <div class="photo-frame">
+                <img src="media/images/daniella.jpg" alt="Daniella y nosotros">
+            </div>
+            <h2 class="section-title">Daniella</h2>
+            <p class="emotional-text">
+                En ti entendí que el amor también es cuidado,<br>
+                respeto<br>
+                y presencia.<br>
+                Gracias por enseñarme otra forma de querer.
+            </p>
+        </div>
+        <button id="next-to-surprise" class="btn-secondary">Descubrir más</button>
+    </section>
+
+    <!-- Surprise Section -->
+    <section id="surprise-section" class="screen hidden">
+        <h2 class="section-title">Pequeños Recordatorios</h2>
+        <div class="icons-grid">
+            <div class="icon-item" data-msg="Amar también es aprender.">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="icon-item" data-msg="Siempre podemos hablar.">
+                <i class="fas fa-comment-dots"></i>
+            </div>
+            <div class="icon-item" data-msg="La paciencia nos hizo más fuertes.">
+                <i class="fas fa-tree"></i>
+            </div>
+            <div class="icon-item" data-msg="Lo nuestro crece cuando escuchamos.">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <div class="icon-item infinity-trigger" data-msg="Resolver juntos nos une más.">
+                <i class="fas fa-infinity"></i>
+            </div>
+        </div>
+        <div id="message-display" class="message-display"></div>
+        <button id="next-to-final" class="btn-secondary hidden">La Promesa</button>
+    </section>
+
+    <!-- Final Screen -->
+    <section id="final-screen" class="screen hidden">
+        <div class="content fade-in">
+            <div class="hero-image">
+                <img src="media/images/daniella.jpg" alt="Nuestra Familia">
+                <!-- Reusing as per plan, or ideally generic -->
+            </div>
+            <h1 class="title">Valerie</h1>
+            <p class="promise-text">
+                No prometo perfección.<br>
+                Prometo quedarme,<br>
+                aprender contigo<br>
+                y resolverlo todo juntos.<br><br>
+                La eternidad ya está entre nosotros,<br>
+                y eterna será nuestra familia.
+            </p>
+            <button id="finish-btn" class="btn-primary">Continuar nuestra historia</button>
+        </div>
+    </section>
+
+    <!-- Constellation Cinematic Experience -->
+    <section id="constellation-section" class="screen hidden">
+        <div id="breathing-container" class="breathing-container">
+            <div class="breathing-circle"></div>
+            <div id="breathing-text" class="breathing-text"></div>
+        </div>
+
+        <div id="constellation-container" class="constellation-container hidden-content">
+            <svg class="constellation-lines" width="100%" height="100%">
+                <line x1="50%" y1="30%" x2="20%" y2="70%" class="couple-line" />
+                <line x1="50%" y1="30%" x2="80%" y2="70%" class="couple-line" />
+                <line x1="20%" y1="70%" x2="80%" y2="70%" class="family-line" />
+            </svg>
+
+            <div class="star-point" style="top: 30%; left: 50%;" data-label="Valerie" data-msg="Elegirnos cada día.">
+                <div class="star-core"></div>
+                <div class="star-glow"></div>
+                <div class="star-label">Valerie</div>
+            </div>
+            <div class="star-point" style="top: 70%; left: 20%;" data-label="Yo" data-msg="Presencia y compromiso.">
+                <div class="star-core"></div>
+                <div class="star-glow"></div>
+                <div class="star-label">Yo</div>
+            </div>
+            <div class="star-point" style="top: 70%; left: 80%;" data-label="Daniella" data-msg="Amor que cuida.">
+                <div class="star-core"></div>
+                <div class="star-glow"></div>
+                <div class="star-label">Daniella</div>
+            </div>
+
+            <div id="constellation-message" class="constellation-message"></div>
+        </div>
+
+        <div id="eternal-closing" class="eternal-closing hidden-content">
+            <p class="final-fade-text">La eternidad ya está entre nosotros.</p>
+        </div>
+    </section>
+
+    <!-- Siempre Tú - Final Interactive Experience -->
+    <section id="final-interaction" class="screen hidden">
+        <div class="input-container">
+            <input type="text" id="partner-name" placeholder="Escribe tu nombre" autocomplete="off" maxlength="20">
+        </div>
+
+        <div id="infinity-container" class="infinity-container hidden">
+            <svg viewBox="0 0 600 300" class="infinity-svg">
+                <defs>
+                    <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#f5f5f5;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                    </linearGradient>
+                    <path id="infinity-path"
+                        d="M150,150 C50,150 50,50 150,50 C250,50 250,150 350,150 C450,150 450,50 350,50 C250,50 250,150 150,150 z" />
+                </defs>
+
+                <!-- The Loop -->
+                <path
+                    d="M150,150 C50,150 50,50 150,50 C250,50 250,150 350,150 C450,150 450,50 350,50 C250,50 250,150 150,150 z"
+                    fill="none" stroke="url(#gold-gradient)" stroke-width="2" class="infinity-path-line" />
+
+                <!-- Text Flowing -->
+                <text class="infinity-text" dy="-10">
+                    <textPath href="#infinity-path" startOffset="0%">
+                        Siempre <tspan id="infinity-name">Tú</tspan> &nbsp;&nbsp; • &nbsp;&nbsp; Siempre <tspan
+                            id="infinity-name-repeat">Tú</tspan> &nbsp;&nbsp; • &nbsp;&nbsp;
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Heartbeat Audio -->
+    <audio id="heartbeat-sound" loop>
+        <source src="media/audio/heartbeat.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <video controls id="modal-video-player">
+                <source src="" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
